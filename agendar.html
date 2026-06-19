@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Cita | Jairo Toloza Abogado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-symbol">§</span>
+      <div class="logo-text">
+        <span class="logo-name">Jairo Toloza</span>
+        <span class="logo-title">Abogado Penalista</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="index.html#servicios">Servicios</a></li>
+    </ul>
+    <a href="https://wa.me/573001234567" target="_blank" class="btn btn-ghost nav-cta">
+      <i class="fab fa-whatsapp"></i> Urgencias
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--success);"><i class="fas fa-check-circle" style="margin-right:6px;"></i>Pago confirmado · Paso 2 de 3</span>
+    <h1>Elija su fecha<br>y hora de consulta</h1>
+    <p>Seleccione el horario más conveniente para usted. Recibirá confirmación inmediata.</p>
+  </div>
+</div>
+
+<!-- BOOKING BANNER -->
+<div style="background:rgba(26,156,84,0.08);border-bottom:1px solid rgba(26,156,84,0.2);padding:12px 0;">
+  <div class="container">
+    <div id="bookingBanner" class="booking-step-info" style="font-size:0.88rem;">
+      <i class="fas fa-check-circle"></i>
+      <span>Pago confirmado. Seleccione su fecha y hora para completar el agendamiento.</span>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING LAYOUT -->
+<div class="container">
+  <div class="booking-layout">
+
+    <!-- LEFT: Calendar + Slots -->
+    <div>
+      <h3 style="font-size:1.05rem;margin-bottom:6px;"><i class="fas fa-calendar-alt" style="color:var(--accent);margin-right:8px;"></i>Seleccione la fecha</h3>
+      <p style="font-size:0.83rem;color:var(--text-m);margin-bottom:20px;">Disponibilidad: lunes a viernes, 8:00–18:00. Sábados previa solicitud.</p>
+
+      <!-- Calendar -->
+      <div class="calendar-wrapper">
+        <div class="calendar-header">
+          <button class="cal-nav" id="calPrev"><i class="fas fa-chevron-left"></i></button>
+          <span class="cal-title" id="calMonth">Cargando...</span>
+          <button class="cal-nav" id="calNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="calendar-weekdays">
+          <span>Lun</span><span>Mar</span><span>Mié</span>
+          <span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </div>
+
+      <!-- Time Slots -->
+      <div class="time-slots-wrapper">
+        <h4><i class="fas fa-clock" style="color:var(--gold);margin-right:8px;"></i>Horarios disponibles</h4>
+        <div id="timeSlots">
+          <p class="slots-placeholder"><i class="fas fa-calendar-alt"></i> Seleccione una fecha para ver horarios</p>
+        </div>
+      </div>
+
+      <!-- Info note -->
+      <div style="margin-top:24px;background:rgba(201,164,74,0.06);border:1px solid rgba(201,164,74,0.15);border-radius:10px;padding:14px 18px;font-size:0.82rem;color:var(--text-m);">
+        <i class="fas fa-info-circle" style="color:var(--gold);margin-right:6px;"></i>
+        <strong style="color:var(--gold);">¿Necesita cambiar la cita?</strong> Puede hacerlo con al menos 24 horas de anticipación contactando por WhatsApp o correo.
+      </div>
+    </div>
+
+    <!-- RIGHT: Form card -->
+    <div id="bookingFormCard">
+      <div class="booking-form-card">
+        <h3><i class="fas fa-file-signature" style="color:var(--accent);margin-right:8px;"></i>Información de la cita</h3>
+
+        <!-- Summary pill (initially empty) -->
+        <div id="bookingSummaryPill" style="display:none;" class="booking-summary-pill">
+          <strong>📅 <span id="summaryDate">—</span></strong>
+          <span>⏰ <span id="summaryTime">—</span></span>
+        </div>
+
+        <!-- Show this when date+time selected -->
+        <div class="booking-form-hidden" id="bookingFormInner">
+          <div id="bookingSummaryPill2" class="booking-summary-pill" style="margin-bottom:20px;">
+            <strong style="color:var(--accent);">✓ Fecha: <span id="summaryDate2">—</span></strong><br>
+            <span style="color:var(--text-m);">Hora: <strong style="color:var(--text);"><span id="summaryTime2">—</span></strong></span>
+          </div>
+
+          <form id="bookingSubmitForm" novalidate>
+            <div class="form-group">
+              <label for="motivo">Describa brevemente su caso *</label>
+              <textarea id="motivo" required placeholder="Ej: Proceso penal por accidente de tránsito, necesito analizar las pruebas y estrategia de defensa..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="como_contactar">¿Cómo prefiere que le confirmemos?</label>
+              <select id="como_contactar">
+                <option>Correo electrónico</option>
+                <option>WhatsApp</option>
+                <option>Llamada telefónica</option>
+              </select>
+            </div>
+            <div style="background:rgba(26,156,84,0.06);border:1px solid rgba(26,156,84,0.15);border-radius:8px;padding:12px 14px;font-size:0.8rem;color:var(--text-m);margin-bottom:16px;">
+              <i class="fas fa-shield-halved" style="color:var(--success);margin-right:6px;"></i>
+              La información que comparta es <strong style="color:var(--success);">completamente confidencial</strong> y está protegida por el secreto profesional del abogado.
+            </div>
+            <button type="submit" class="btn btn-primary btn-confirmar">
+              <i class="fas fa-calendar-check"></i> Confirmar cita
+            </button>
+          </form>
+        </div>
+
+        <!-- Placeholder when nothing selected -->
+        <div id="bookingPlaceholder" style="text-align:center;padding:32px 0;">
+          <i class="fas fa-calendar-alt" style="font-size:2.5rem;color:rgba(120,128,154,0.25);margin-bottom:14px;"></i>
+          <p style="color:var(--text-m);font-size:0.88rem;">Seleccione fecha y hora<br>en el calendario para continuar</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER simple -->
+<footer style="border-top:1px solid var(--border);padding:24px 0;text-align:center;margin-top:40px;">
+  <div class="container">
+    <p style="font-size:0.78rem;color:var(--text-m);">
+      © <span class="current-year">2024</span> Jairo Toloza Abogado Penalista · Bogotá, Colombia
+    </p>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/573001234567" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script>
+// Wire up the date/time display to form panel
+document.addEventListener('DOMContentLoaded', () => {
+  const originalUpdate = window.updateFormState;
+  // Patch booking.js to also update the right side panel visibility
+  const observer = new MutationObserver(() => {
+    const inner = document.getElementById('bookingFormInner');
+    const placeholder = document.getElementById('bookingPlaceholder');
+    const summaryPill = document.getElementById('bookingSummaryPill');
+    if (inner && inner.style.display !== 'none') {
+      if (placeholder) placeholder.style.display = 'none';
+      if (summaryPill) summaryPill.style.display = 'block';
+    }
+  });
+  const inner = document.getElementById('bookingFormInner');
+  if (inner) observer.observe(inner, { attributes: true, attributeFilter: ['style'] });
+
+  // Sync summary dates to second set of spans
+  setInterval(() => {
+    const d = document.getElementById('summaryDate')?.textContent;
+    const t = document.getElementById('summaryTime')?.textContent;
+    const d2 = document.getElementById('summaryDate2');
+    const t2 = document.getElementById('summaryTime2');
+    if (d2 && d) d2.textContent = d;
+    if (t2 && t) t2.textContent = t;
+  }, 300);
+});
+</script>
+<script src="js/booking.js"></script>
+</body>
+</html>

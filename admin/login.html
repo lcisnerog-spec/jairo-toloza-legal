@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acceso Administrador | Jairo Toloza</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="symbol">§</div>
+      <h2>Jairo Toloza</h2>
+      <p>Panel Administrador</p>
+    </div>
+
+    <div class="login-error" id="loginError"></div>
+
+    <form class="login-form" id="loginForm" novalidate>
+      <div class="input-icon-wrap">
+        <i class="fas fa-user"></i>
+        <input type="text" id="loginUser" placeholder="Usuario" autocomplete="username" required>
+      </div>
+      <div class="input-icon-wrap">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="loginPass" placeholder="Contraseña" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn-login">
+        <i class="fas fa-sign-in-alt"></i> Ingresar al panel
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>
+        <i class="fas fa-shield-halved" style="color:var(--success);margin-right:4px;"></i>
+        Acceso restringido · Solo personal autorizado
+      </p>
+      <p style="margin-top:10px;">
+        <a href="../index.html" style="color:var(--accent);font-size:0.82rem;">
+          <i class="fas fa-arrow-left"></i> Volver al sitio público
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/admin.js"></script>
+<script>ADMIN.initLogin();</script>
+</body>
+</html>

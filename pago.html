@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Consulta | Jairo Toloza Abogado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-symbol">§</span>
+      <div class="logo-text">
+        <span class="logo-name">Jairo Toloza</span>
+        <span class="logo-title">Abogado Penalista</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#servicios">Servicios</a></li>
+      <li><a href="index.html#proceso">Cómo funciona</a></li>
+      <li><a href="index.html#preguntas">Preguntas</a></li>
+    </ul>
+    <a href="https://wa.me/573001234567" target="_blank" class="btn btn-ghost nav-cta">
+      <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <span class="eyebrow"><span class="eyebrow-dot"></span>Paso 1 de 3</span>
+    <h1>Seleccione su consulta<br>y realice el pago</h1>
+    <p>Pago seguro mediante PayU Latam · Su cita se confirma al instante</p>
+  </div>
+</div>
+
+<!-- PAGO LAYOUT -->
+<div class="container">
+  <form class="pago-layout" id="pagoForm" novalidate>
+
+    <!-- LEFT: Selector + Datos -->
+    <div class="pago-form-section">
+      <h3><i class="fas fa-hand-pointer" style="color:var(--accent);margin-right:8px;"></i>Tipo de consulta</h3>
+
+      <!-- Servicios -->
+      <div class="service-selector">
+        <input type="radio" name="servicio" id="svc1" value="consulta-presencial" class="service-option" checked>
+        <label for="svc1" class="service-option-label">
+          <div class="svc-icon"><i class="fas fa-handshake"></i></div>
+          <div class="svc-info">
+            <div class="svc-name">Consulta Presencial</div>
+            <div class="svc-desc">45 min · Oficina en Bogotá · Lun–Vie</div>
+          </div>
+          <div class="svc-price">$180.000</div>
+        </label>
+
+        <input type="radio" name="servicio" id="svc2" value="consulta-virtual" class="service-option">
+        <label for="svc2" class="service-option-label">
+          <div class="svc-icon"><i class="fas fa-video"></i></div>
+          <div class="svc-info">
+            <div class="svc-name">Consulta Virtual</div>
+            <div class="svc-desc">45 min · Videollamada · Todo Colombia</div>
+          </div>
+          <div class="svc-price">$120.000</div>
+        </label>
+
+        <input type="radio" name="servicio" id="svc3" value="consulta-urgente" class="service-option">
+        <label for="svc3" class="service-option-label">
+          <div class="svc-icon"><i class="fas fa-bolt"></i></div>
+          <div class="svc-info">
+            <div class="svc-name">Consulta Urgente</div>
+            <div class="svc-desc">60 min · Capturas y urgencias · 24/7</div>
+          </div>
+          <div class="svc-price">$300.000</div>
+        </label>
+      </div>
+
+      <!-- Datos del cliente -->
+      <h3 style="margin-top:8px;"><i class="fas fa-user" style="color:var(--accent);margin-right:8px;"></i>Sus datos de contacto</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre completo *</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Juan Carlos Pérez" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="email">Correo electrónico *</label>
+          <input type="email" id="email" name="email" placeholder="juan@correo.com" required autocomplete="email">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="telefono">Teléfono / celular *</label>
+          <input type="tel" id="telefono" name="telefono" placeholder="300 123 4567" required autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label for="ciudad">Ciudad *</label>
+          <input type="text" id="ciudad" name="ciudad" placeholder="Bogotá" value="Bogotá" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="tipo_caso">Tipo de caso (opcional)</label>
+        <select id="tipo_caso" name="tipo_caso">
+          <option value="">Seleccionar...</option>
+          <option>Defensa penal general</option>
+          <option>Libertad / medida de aseguramiento</option>
+          <option>Recurso o apelación</option>
+          <option>Delito económico</option>
+          <option>Violencia intrafamiliar</option>
+          <option>Accidente de tránsito</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="mensaje">Describa brevemente su situación (opcional)</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Cuéntenos brevemente en qué podemos ayudarle..."></textarea>
+      </div>
+
+      <!-- Términos -->
+      <div style="display:flex;gap:10px;align-items:flex-start;margin-top:8px;">
+        <input type="checkbox" id="terminos" required style="width:auto;margin-top:3px;accent-color:var(--accent);">
+        <label for="terminos" style="font-size:0.82rem;color:var(--text-m);cursor:pointer;">
+          Acepto el tratamiento de mis datos personales de acuerdo con la política de privacidad y las normas de protección de datos (Ley 1581 de 2012).
+        </label>
+      </div>
+    </div>
+
+    <!-- RIGHT: Resumen + Botón pagar -->
+    <div>
+      <div class="pago-resumen">
+        <h3><i class="fas fa-receipt" style="color:var(--gold);margin-right:8px;"></i>Resumen del pago</h3>
+        <div class="resumen-item">
+          <span>Servicio</span>
+          <span id="resumen-servicio">Consulta Presencial</span>
+        </div>
+        <div class="resumen-item">
+          <span>Duración</span>
+          <span id="resumen-duracion">45 min</span>
+        </div>
+        <div class="resumen-item">
+          <span>Modalidad</span>
+          <span>Pago único</span>
+        </div>
+        <div class="resumen-total">
+          <span>Total a pagar</span>
+          <span class="resumen-total-amount" id="resumen-total">$180.000</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-pagar">
+          <i class="fas fa-lock"></i> Pagar y agendar
+        </button>
+
+        <div class="demo-mode-note" id="demoNote">
+          <i class="fas fa-flask"></i>
+          <span><strong>Modo prueba activo.</strong> No se realizarán cobros reales. Cambie <code>TEST_MODE: false</code> en config.js para producción.</span>
+        </div>
+
+        <div class="security-badges">
+          <div class="badge-item"><i class="fas fa-lock"></i> Pago cifrado SSL / TLS</div>
+          <div class="badge-item"><i class="fas fa-shield-halved"></i> Datos protegidos PayU</div>
+          <div class="badge-item"><i class="fas fa-credit-card"></i> Visa · Mastercard · PSE · Efectivo</div>
+          <div class="badge-item"><i class="fas fa-undo"></i> Garantía de confirmación inmediata</div>
+        </div>
+
+        <div class="payu-logo-box">
+          <i class="fas fa-shield-halved" style="color:var(--success);font-size:1.1rem;"></i><br>
+          Pagos procesados por <strong>PayU Latam</strong><br>
+          <span style="font-size:0.72rem;opacity:0.6;">Plataforma certificada PCI-DSS</span>
+        </div>
+      </div>
+
+      <!-- Urgente por WhatsApp -->
+      <div style="text-align:center;margin-top:16px;">
+        <span style="font-size:0.8rem;color:var(--text-m);">¿Caso urgente o captura?</span><br>
+        <a href="https://wa.me/573001234567?text=Necesito%20atenci%C3%B3n%20urgente" target="_blank"
+           style="display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:0.88rem;font-weight:600;color:#25D366;">
+          <i class="fab fa-whatsapp fa-lg"></i> Contactar por WhatsApp ahora
+        </a>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<!-- DEMO MODAL -->
+<div class="modal-overlay" id="demoModal" style="background:rgba(0,0,0,0.8);backdrop-filter:blur(6px);">
+  <div class="modal-box" style="max-width:480px;">
+    <div style="text-align:center;padding:8px 0 24px;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🧪</div>
+      <h3 style="font-size:1.2rem;margin-bottom:8px;">Modo Prueba — PayU Sandbox</h3>
+      <p style="color:var(--text-m);font-size:0.88rem;line-height:1.6;margin-bottom:20px;">
+        Se va a enviar el formulario a PayU en modo sandbox. No se realizarán cobros reales.
+      </p>
+      <div style="background:var(--surface);border-radius:8px;padding:14px;text-align:left;font-size:0.82rem;color:var(--text-m);margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);">
+          <span>Referencia</span><strong id="demo-ref" style="color:var(--text);">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);">
+          <span>Monto</span><strong id="demo-amount" style="color:var(--gold);">—</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:4px 0;">
+          <span>Firma MD5</span><code id="demo-sig" style="color:var(--text-m);font-size:0.75rem;">—</code>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button id="demoSimulateBtn" class="btn btn-primary">
+          <i class="fas fa-check"></i> Simular pago aprobado
+        </button>
+        <button id="demoProceedBtn" class="btn btn-ghost">
+          <i class="fas fa-external-link-alt"></i> Ir a PayU sandbox
+        </button>
+        <button id="demoCloseBtn" class="btn btn-ghost" style="border-color:rgba(192,25,47,0.3);color:var(--text-m);">
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER simple -->
+<footer style="border-top:1px solid var(--border);padding:24px 0;text-align:center;">
+  <div class="container">
+    <p style="font-size:0.78rem;color:var(--text-m);">
+      © <span class="current-year">2024</span> Jairo Toloza Abogado Penalista · Bogotá, Colombia ·
+      <a href="index.html" style="color:var(--accent);">Volver al inicio</a>
+    </p>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a href="https://wa.me/573001234567" class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/payment.js"></script>
+</body>
+</html>

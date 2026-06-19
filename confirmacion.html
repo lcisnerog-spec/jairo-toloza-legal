@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cita Confirmada | Jairo Toloza Abogado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+<!-- Navbar minimal -->
+<nav class="navbar scrolled">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-symbol">§</span>
+      <div class="logo-text">
+        <span class="logo-name">Jairo Toloza</span>
+        <span class="logo-title">Abogado Penalista</span>
+      </div>
+    </a>
+  </div>
+</nav>
+
+<!-- Confirmation card -->
+<div class="confirm-wrapper">
+  <div class="confirm-card">
+    <div class="confirm-icon">
+      <i class="fas fa-check"></i>
+    </div>
+    <span class="eyebrow" style="justify-content:center;color:var(--success);margin-bottom:10px;">
+      <span class="eyebrow-dot" style="background:var(--success);"></span>
+      Confirmación exitosa
+    </span>
+    <h2>¡Su cita ha sido<br>agendada!</h2>
+    <p>Recibirá una confirmación al correo registrado. El Dr. Toloza lo estará esperando.</p>
+
+    <!-- Detalles -->
+    <div class="confirm-details" id="confirmDetails">
+      <div class="confirm-detail-row">
+        <span><i class="fas fa-user" style="margin-right:6px;color:var(--accent);"></i>Cliente</span>
+        <span id="cd-nombre">—</span>
+      </div>
+      <div class="confirm-detail-row">
+        <span><i class="fas fa-briefcase" style="margin-right:6px;color:var(--accent);"></i>Servicio</span>
+        <span id="cd-servicio">—</span>
+      </div>
+      <div class="confirm-detail-row">
+        <span><i class="fas fa-calendar-alt" style="margin-right:6px;color:var(--accent);"></i>Fecha</span>
+        <span id="cd-fecha">—</span>
+      </div>
+      <div class="confirm-detail-row">
+        <span><i class="fas fa-clock" style="margin-right:6px;color:var(--accent);"></i>Hora</span>
+        <span id="cd-hora">—</span>
+      </div>
+      <div class="confirm-detail-row">
+        <span><i class="fas fa-receipt" style="margin-right:6px;color:var(--accent);"></i>Referencia</span>
+        <span id="cd-ref" style="font-size:0.82rem;color:var(--text-m);">—</span>
+      </div>
+    </div>
+
+    <!-- Next steps -->
+    <div style="background:rgba(192,25,47,0.06);border:1px solid rgba(192,25,47,0.15);border-radius:10px;padding:16px;text-align:left;margin-bottom:24px;">
+      <p style="font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:10px;"><i class="fas fa-list-check" style="color:var(--gold);margin-right:6px;"></i>¿Qué sigue?</p>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;">
+        <li style="font-size:0.82rem;color:var(--text-m);display:flex;gap:8px;">
+          <i class="fas fa-envelope" style="color:var(--accent);margin-top:2px;flex-shrink:0;"></i>
+          Recibirá confirmación de la cita por correo electrónico.
+        </li>
+        <li style="font-size:0.82rem;color:var(--text-m);display:flex;gap:8px;">
+          <i class="fas fa-file-alt" style="color:var(--accent);margin-top:2px;flex-shrink:0;"></i>
+          Prepare los documentos relevantes de su caso para la consulta.
+        </li>
+        <li style="font-size:0.82rem;color:var(--text-m);display:flex;gap:8px;">
+          <i class="fab fa-whatsapp" style="color:#25D366;margin-top:2px;flex-shrink:0;"></i>
+          Para cualquier duda, contáctenos por WhatsApp antes de la cita.
+        </li>
+      </ul>
+    </div>
+
+    <!-- Actions -->
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <a href="https://wa.me/573001234567?text=Hola%2C%20tengo%20una%20cita%20agendada%20y%20quisiera%20confirmar" 
+         target="_blank" class="btn btn-whatsapp" style="justify-content:center;">
+        <i class="fab fa-whatsapp"></i> Confirmar por WhatsApp
+      </a>
+      <a href="index.html" class="btn btn-ghost" style="justify-content:center;">
+        <i class="fas fa-home"></i> Volver al inicio
+      </a>
+    </div>
+
+    <p style="margin-top:20px;font-size:0.76rem;color:var(--text-m);">
+      <i class="fas fa-shield-halved" style="color:var(--success);"></i>
+      La información de su caso es completamente confidencial.
+    </p>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const data = JSON.parse(sessionStorage.getItem('jt_confirmed') || '{}');
+  const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+  if (data.clientName) document.getElementById('cd-nombre').textContent = data.clientName;
+  if (data.servicioLabel) document.getElementById('cd-servicio').textContent = data.servicioLabel;
+  if (data.time) document.getElementById('cd-hora').textContent = data.time + ' hrs';
+  if (data.id) document.getElementById('cd-ref').textContent = data.id;
+
+  if (data.date) {
+    const [y,m,d] = data.date.split('-').map(Number);
+    const weekdays = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+    const dateObj = new Date(y, m-1, d);
+    document.getElementById('cd-fecha').textContent = `${weekdays[dateObj.getDay()]} ${d} de ${MONTHS[m-1]} de ${y}`;
+  }
+
+  // Clean session
+  sessionStorage.removeItem('jt_confirmed');
+  sessionStorage.removeItem('jt_pending');
+  sessionStorage.removeItem('jt_servicio');
+});
+</script>
+</body>
+</html>
