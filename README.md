@@ -67,7 +67,7 @@ PAYU: {
   MERCHANT_ID: 'SU_MERCHANT_ID',   // ← Del panel PayU
   ACCOUNT_ID:  'SU_ACCOUNT_ID',    // ← Del panel PayU
   API_KEY:     'SU_API_KEY',       // ← Del panel PayU
-  TEST_MODE:   false,               // ← Cambiar a false en producción
+  TEST_MODE:   true,                // ← Cambiar a false en producción
 }
 ```
 
